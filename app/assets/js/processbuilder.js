@@ -38,6 +38,7 @@ class ProcessBuilder {
 
         this.usingLiteLoader = false
         this.usingFabricLoader = false
+        this.usingNeoForgeLoader = false
         this.llPath = null
     }
     
@@ -52,6 +53,8 @@ class ProcessBuilder {
         logger.info('Using liteloader:', this.usingLiteLoader)
         this.usingFabricLoader = this.server.modules.some(mdl => mdl.rawModule.type === Type.Fabric)
         logger.info('Using fabric loader:', this.usingFabricLoader)
+        this.usingNeoForgeLoader = this.server.modules.some(mdl => mdl.rawModule.type === Type.NeoForge)
+        logger.info('Using neoforge loader:', this.usingNeoForgeLoader)
         const modObj = this.resolveModConfiguration(ConfigManager.getModConfiguration(this.server.rawServer.id).mods, this.server.modules)
         
         // Mod list below 1.13
@@ -68,7 +71,11 @@ class ProcessBuilder {
 
         if(mcVersionAtLeast('1.13', this.server.rawServer.minecraftVersion)){
             //args = args.concat(this.constructModArguments(modObj.fMods))
-            args = args.concat(this.constructModList(modObj.fMods))
+            if(this.usingNeoForgeLoader){
+                this.syncModsFolder(modObj.fMods)
+            } else {
+                args = args.concat(this.constructModList(modObj.fMods))
+            }
         }
 
         // Hide access token
@@ -316,6 +323,38 @@ class ProcessBuilder {
     //     }
         
     // }
+
+    /**
+     * NeoForge only reads mods from the mods folder of the game directory, so the enabled
+     * mods are copied there. Files copied by an earlier launch are removed first so that
+     * disabled or removed mods do not stay behind. Files placed by the user are not touched.
+     * 
+     * @param {Array.<Object>} mods An array of enabled mods.
+     */
+    syncModsFolder(mods) {
+        const modsDir = path.join(this.gameDir, 'mods')
+        const managedFile = path.join(this.gameDir, 'managedMods.json')
+        fs.ensureDirSync(modsDir)
+
+        let previous = []
+        try {
+            previous = fs.readJsonSync(managedFile)
+        } catch(err) {
+            previous = []
+        }
+        for(const name of previous){
+            fs.removeSync(path.join(modsDir, path.basename(name)))
+        }
+
+        const copied = []
+        for(const mod of mods){
+            const name = path.basename(mod.getPath())
+            fs.copySync(mod.getPath(), path.join(modsDir, name))
+            copied.push(name)
+        }
+        fs.writeJsonSync(managedFile, copied)
+        logger.info(`Synced ${copied.length} mods to the mods folder.`)
+    }
 
     /**
      * Construct the mod argument list for forge 1.13 and Fabric
