@@ -1,0 +1,61 @@
+{
+  "name": "test445667",
+  "version": "0.0.1",
+  "productName": "test445667",
+  "description": "Modded Minecraft Launcher",
+  "author": "gotiger (https://github.com/mchlauncher/)",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/mchlauncher/test445667",
+  "bugs": {
+    "url": "https://github.com/mchlauncher/test445667/issues"
+  },
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder build",
+    "dist:win": "npm run dist -- -w",
+    "dist:mac": "npm run dist -- -m",
+    "dist:linux": "npm run dist -- -l",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": "24.x.x"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.4",
+    "@gotiger/helios-core": "^1.1.0",
+    "@gotiger/helios-distribution-types": "^1.1.0",
+    "adm-zip": "^0.7.2",
+    "discord-rpc-patch": "^4.0.1",
+    "ejs": "^3.1.10",
+    "ejs-electron": "^3.0.0",
+    "electron-updater": "^6.8.11",
+    "fs-extra": "^11.4.1",
+    "github-syntax-dark": "^0.5.0",
+    "got": "^11.8.5",
+    "jquery": "^4.1.0",
+    "lodash.merge": "^4.6.2",
+    "semver": "^7.8.6",
+    "toml": "^5.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mchlauncher/test445667.git"
+  },
+  "overrides": {
+    "semver@~7.7.3": "^7.8.6",
+    "tar@^7.5.7": "^8.2.3",
+    "tar@^7.5.4": "^8.2.3",
+    "minimatch@^10.2.5": "^11.0.30",
+    "@electron/universal@2.0.3": "^3.0.6"
+  }
+}
