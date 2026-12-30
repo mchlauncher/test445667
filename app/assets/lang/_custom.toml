@@ -1,0 +1,23 @@
+# Custom Language File for Launcher Customizer
+
+[ejs.app]
+title = "test445667"
+
+[ejs.landing]
+mediaGitHubURL = "https://studio.gotiger.dev/"
+mediaXURL = "https://x.com/dev_gotiger"
+mediaInstagramURL = "https://www.instagram.com/"
+mediaYouTubeURL = "https://www.youtube.com/@%EA%B3%A0%EB%9E%91-t4t"
+mediaDiscordURL = "https://discord.gg/am48Cvufun"
+mediaSoopURL = "https://www.sooplive.com/station/intiger95"
+mediaChzzkURL = "https://chzzk.naver.com/fa5488558a1b991641f3fd521c11e22e"
+screenshotsTooltip = "스크린샷"
+
+[ejs.settings]
+sourceGithubLink = "https://github.com/mchlauncher/test445667"
+supportLink = "https://github.com/mchlauncher/test445667/issues"
+
+[ejs.welcome]
+welcomeHeader = "test445667"
+welcomeDescription = "we42eve4r6y7hbfdtty"
+welcomeDescCTA = "[계속] 버튼을 눌러 계속 진행하여 주세요."
